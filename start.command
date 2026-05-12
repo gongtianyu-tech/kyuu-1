@@ -1,5 +1,5 @@
 #!/bin/bash
-# 双击本文件：在本目录启动本地网页服务并打开浏览器（解决 file:// 无法翻译的问题）
+# 双击本文件：在本目录启动本地网页服务（server.py 成功绑定后会尝试自动打开浏览器）
 set -e
 cd "$(dirname "$0")"
 
@@ -17,14 +17,15 @@ if [[ -z "$PY" ]]; then
   exit 1
 fi
 
-PORT="${PORT:-5173}"
+export HOST="${HOST:-127.0.0.1}"
+# 未设置 PORT 时交给 server.py：默认从 5173 起尝试多个端口，避免「端口被占用」导致启动失败
+if [[ -n "${PORT:-}" ]]; then
+  export PORT
+fi
+
 echo "工作目录: $(pwd)"
-echo "正在启动: http://127.0.0.1:${PORT}/"
-echo "（关闭本终端窗口即可停止服务）"
+echo "正在启动 server.py（前台运行，关闭本窗口即停止服务）…"
+echo "手机/局域网访问本机：可先 export HOST=0.0.0.0 PORT=0 再运行本脚本。"
 echo ""
 
-"$PY" -m http.server "$PORT" &
-SRV_PID=$!
-sleep 0.6
-open "http://127.0.0.1:${PORT}/" || true
-wait "$SRV_PID"
+exec "$PY" server.py

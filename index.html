@@ -3,20 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>日英 → 中文翻译</title>
+    <title>中日互译 · 海量例句</title>
     <style>
       :root {
-        --bg: #0f1219;
-        --surface: #171b26;
-        --border: #2a3142;
-        --text: #e8ecf4;
-        --muted: #8b95a8;
-        --accent: #5b8cff;
-        --accent-dim: #3d5fa8;
-        --success: #3ecf8e;
-        --error: #ff6b6b;
-        --radius: 14px;
-        --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        --bg: #0c0f14;
+        --surface: #141922;
+        --surface-2: #1a2130;
+        --border: #2a3344;
+        --text: #e9eef7;
+        --muted: #8b95aa;
+        --accent: #6b9fff;
+        --accent-dim: #4168c4;
+        --success: #45d9a3;
+        --error: #ff7a7a;
+        --warn: #e8c26a;
+        --radius: 16px;
+        --shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
       }
 
       * {
@@ -28,39 +30,40 @@
         min-height: 100dvh;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
           "Microsoft YaHei", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-        background: radial-gradient(1200px 800px at 10% -10%, #1a2340 0%, transparent 55%),
-          radial-gradient(900px 600px at 100% 0%, #1f2a38 0%, transparent 50%), var(--bg);
+        background: radial-gradient(1100px 720px at 8% -8%, #1a2744 0%, transparent 55%),
+          radial-gradient(880px 560px at 100% 5%, #1a2430 0%, transparent 48%), var(--bg);
         color: var(--text);
         line-height: 1.55;
       }
 
       .wrap {
-        max-width: 820px;
+        max-width: 920px;
         margin: 0 auto;
         padding: clamp(1.25rem, 4vw, 2.5rem);
       }
 
       header {
-        margin-bottom: 1.75rem;
+        margin-bottom: 1.5rem;
       }
 
       h1 {
-        font-size: clamp(1.45rem, 4vw, 1.85rem);
+        font-size: clamp(1.5rem, 4.2vw, 1.95rem);
         font-weight: 700;
         letter-spacing: -0.02em;
-        margin: 0 0 0.35rem;
+        margin: 0 0 0.4rem;
       }
 
       .sub {
         color: var(--muted);
-        font-size: 0.95rem;
+        font-size: 0.96rem;
+        max-width: 52ch;
       }
 
       .card {
-        background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), transparent 40%), var(--surface);
+        background: linear-gradient(165deg, rgba(255, 255, 255, 0.045), transparent 42%), var(--surface);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 1.35rem 1.35rem 1.15rem;
+        padding: 1.35rem 1.35rem 1.2rem;
         box-shadow: var(--shadow);
       }
 
@@ -87,7 +90,7 @@
         border-radius: 999px;
         border: 1px solid var(--border);
         overflow: hidden;
-        background: rgba(0, 0, 0, 0.25);
+        background: rgba(0, 0, 0, 0.28);
       }
 
       .seg button {
@@ -102,7 +105,7 @@
       }
 
       .seg button[aria-pressed="true"] {
-        background: rgba(91, 140, 255, 0.22);
+        background: rgba(107, 159, 255, 0.22);
         color: var(--text);
       }
 
@@ -112,16 +115,16 @@
 
       textarea {
         width: 100%;
-        min-height: 140px;
+        min-height: 150px;
         resize: vertical;
-        padding: 0.85rem 1rem;
+        padding: 0.9rem 1rem;
         border-radius: calc(var(--radius) - 4px);
         border: 1px solid var(--border);
-        background: rgba(0, 0, 0, 0.35);
+        background: rgba(0, 0, 0, 0.38);
         color: var(--text);
         font-family: inherit;
-        font-size: 1rem;
-        line-height: 1.6;
+        font-size: 1.02rem;
+        line-height: 1.65;
       }
 
       textarea:focus {
@@ -130,14 +133,14 @@
       }
 
       textarea::placeholder {
-        color: #5c6578;
+        color: #5a6378;
       }
 
       .actions {
         display: flex;
         flex-wrap: wrap;
         gap: 0.65rem;
-        margin-top: 0.85rem;
+        margin-top: 0.9rem;
         align-items: center;
       }
 
@@ -145,13 +148,13 @@
         font: inherit;
         font-weight: 600;
         font-size: 0.95rem;
-        padding: 0.6rem 1.35rem;
+        padding: 0.62rem 1.45rem;
         border: none;
         border-radius: 999px;
         background: linear-gradient(135deg, var(--accent), var(--accent-dim));
         color: white;
         cursor: pointer;
-        box-shadow: 0 8px 24px rgba(91, 140, 255, 0.35);
+        box-shadow: 0 10px 28px rgba(107, 159, 255, 0.32);
       }
 
       button.primary:disabled {
@@ -178,18 +181,18 @@
 
       .out-wrap {
         margin-top: 1.35rem;
-        padding-top: 1.2rem;
+        padding-top: 1.15rem;
         border-top: 1px solid var(--border);
       }
 
       .out {
-        min-height: 5.5rem;
-        padding: 0.85rem 1rem;
+        min-height: 4.5rem;
+        padding: 0.9rem 1rem;
         border-radius: calc(var(--radius) - 4px);
         border: 1px dashed var(--border);
-        background: rgba(0, 0, 0, 0.2);
+        background: rgba(0, 0, 0, 0.22);
         font-family: inherit;
-        font-size: 1.05rem;
+        font-size: 1.06rem;
         white-space: pre-wrap;
         word-break: break-word;
       }
@@ -200,7 +203,7 @@
       }
 
       .status {
-        font-size: 0.85rem;
+        font-size: 0.86rem;
         margin-top: 0.55rem;
         min-height: 1.25rem;
       }
@@ -213,11 +216,101 @@
         color: var(--success);
       }
 
+      .status.warn {
+        color: var(--warn);
+      }
+
+      .panel {
+        margin-top: 1.75rem;
+        padding-top: 1.35rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .panel h2 {
+        font-size: 1.05rem;
+        font-weight: 650;
+        margin: 0 0 0.35rem;
+        letter-spacing: -0.01em;
+      }
+
+      .panel .hint {
+        font-size: 0.86rem;
+        color: var(--muted);
+        margin: 0 0 1rem;
+      }
+
+      .dict-grid {
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .dict-item {
+        border-radius: calc(var(--radius) - 6px);
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        padding: 0.75rem 0.95rem;
+      }
+
+      .dict-item .jp {
+        font-size: 1.12rem;
+        font-weight: 600;
+      }
+
+      .dict-item .read {
+        color: var(--muted);
+        font-size: 0.88rem;
+        margin-top: 0.15rem;
+      }
+
+      .dict-item .en {
+        color: #b8c2d6;
+        font-size: 0.9rem;
+        margin-top: 0.45rem;
+      }
+
+      .examples {
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .ex {
+        border-radius: calc(var(--radius) - 6px);
+        border: 1px solid var(--border);
+        background: rgba(0, 0, 0, 0.2);
+        padding: 0.75rem 0.95rem;
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .ex .src-line {
+        font-size: 1.05rem;
+      }
+
+      .ex .tgt-line {
+        color: #c5d0e6;
+        font-size: 0.95rem;
+      }
+
+      .ex .meta {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .ex .tgt-line.missing {
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .load-more {
+        margin-top: 0.85rem;
+      }
+
       footer {
-        margin-top: 2rem;
-        font-size: 0.8rem;
+        margin-top: 2.25rem;
+        font-size: 0.78rem;
         color: var(--muted);
         text-align: center;
+        line-height: 1.65;
       }
 
       footer a {
@@ -254,22 +347,38 @@
       .file-hint .dismiss {
         margin-top: 0.65rem;
       }
+
+      .empty-inline {
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-style: italic;
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <div id="file-hint" class="file-hint" role="note">
-        <strong>检测到本地文件打开（file://）。</strong>部分浏览器会拦截联网翻译，导致按钮无反应或报错。
-        请在本文件夹<strong>双击运行</strong> <code>start.command</code>（会自动用浏览器打开本地地址），或在终端执行
-        <code>python3 -m http.server 5173</code> 后访问 <code>http://127.0.0.1:5173</code>。
+        <strong>检测到本地文件打开（file://）。</strong>翻译与例句代理需要以 <strong>http</strong> 方式访问。
+        请双击运行 <code>start.command</code>（或终端执行 <code>python3 server.py</code>），在终端里找到<strong>带端口的那行 http 地址</strong>复制到浏览器（端口被占用时会自动换端口，不一定是 5173）。
         <div class="dismiss">
           <button type="button" class="ghost" id="dismiss-hint">知道了</button>
         </div>
       </div>
 
+      <div id="server-hint" class="file-hint" role="note" style="border-color: #2a4a6e; background: rgba(91, 140, 255, 0.12); color: #dce6ff">
+        <strong>未连上本站的例句/词典代理。</strong>浏览器访问到了页面，但 <code>/api/health</code> 不可用（常见于误用
+        <code>python -m http.server</code>、端口不对、或本地服务未启动）。翻译（MyMemory）有时仍可用，例句与 Jisho 需要本项目里的
+        <code>server.py</code>。请在项目目录执行 <code>python3 server.py</code> 或双击 <code>start.command</code>，用终端里打印的地址打开后刷新。
+        <div class="dismiss">
+          <button type="button" class="ghost" id="dismiss-server-hint">知道了</button>
+        </div>
+      </div>
+
       <header>
-        <h1>日英 → 中文</h1>
-        <p class="sub">输入日语或英语，一键翻译成简体中文（可选手动指定源语言）。</p>
+        <h1>中日互译 · 海量例句</h1>
+        <p class="sub">
+          日语 ⇄ 简体中文双向翻译（MyMemory），并按方向从 Tatoeba 拉取平行例句；源语言为日语时附带 Jisho 词条参考。仅汉字、无假名的短句在「自动」下会按中文处理，若为日语请手动选「日语」。
+        </p>
       </header>
 
       <main class="card">
@@ -278,32 +387,48 @@
           <div class="seg" role="group" aria-label="源语言">
             <button type="button" id="src-auto" aria-pressed="true">自动</button>
             <button type="button" id="src-ja">日语</button>
-            <button type="button" id="src-en">英语</button>
+            <button type="button" id="src-zh">中文</button>
           </div>
         </div>
 
         <label for="input">原文</label>
         <textarea
           id="input"
-          placeholder="在此粘贴或输入日文、英文……&#10;例：こんにちは / Hello, how are you?"
+          placeholder="日语或中文均可，例如：&#10;食べる / 図書館&#10;我在图书馆看书。"
           spellcheck="false"
         ></textarea>
 
         <div class="actions">
-          <button type="button" class="primary" id="translate">翻译成中文</button>
+          <button type="button" class="primary" id="translate">翻译并加载例句</button>
           <button type="button" class="ghost" id="clear">清空</button>
         </div>
 
         <div class="out-wrap">
-          <label for="output">简体中文</label>
+          <label for="output" id="output-label">译文</label>
           <div id="output" class="out placeholder" aria-live="polite">翻译结果会显示在这里。</div>
           <div class="status" id="status" role="status"></div>
         </div>
+
+        <section class="panel" id="dict-section" hidden>
+          <h2>词典参考（Jisho）</h2>
+          <p class="hint">仅在「源语言为日语」时使用输入中的首个日语片段检索；适合单词与短词。</p>
+          <div id="dict" class="dict-grid"></div>
+        </section>
+
+        <section class="panel" id="ex-section" hidden>
+          <h2 id="ex-heading">相关例句</h2>
+          <p class="hint">来自 Tatoeba；例句越多表示语料中匹配越丰富。可继续加载下一页。</p>
+          <div id="examples" class="examples"></div>
+          <div class="load-more">
+            <button type="button" class="ghost" id="load-more" hidden>加载更多例句</button>
+          </div>
+        </section>
       </main>
 
       <footer>
-        使用 MyMemory 免费接口；大量请求可能被限流。若直接打开 HTML 异常，请双击
-        <code>start.command</code> 或访问 <code>http://127.0.0.1:5173</code>。
+        机器翻译使用 MyMemory（ja↔zh-CN）免费接口；例句来自
+        <a href="https://tatoeba.org" rel="noreferrer">Tatoeba</a>（CC 等开放许可）；词典数据来自
+        <a href="https://jisho.org" rel="noreferrer">Jisho</a> / JMdict（EDRDG）。大量请求可能被限流。
       </footer>
     </div>
 
@@ -311,14 +436,23 @@
       (function () {
         const input = document.getElementById("input");
         const output = document.getElementById("output");
+        const outputLabel = document.getElementById("output-label");
         const status = document.getElementById("status");
         const btnTranslate = document.getElementById("translate");
         const btnClear = document.getElementById("clear");
         const srcAuto = document.getElementById("src-auto");
         const srcJa = document.getElementById("src-ja");
-        const srcEn = document.getElementById("src-en");
+        const srcZh = document.getElementById("src-zh");
         const fileHint = document.getElementById("file-hint");
         const dismissHint = document.getElementById("dismiss-hint");
+        const serverHint = document.getElementById("server-hint");
+        const dismissServerHint = document.getElementById("dismiss-server-hint");
+        const dictSection = document.getElementById("dict-section");
+        const dictRoot = document.getElementById("dict");
+        const exSection = document.getElementById("ex-section");
+        const exHeading = document.getElementById("ex-heading");
+        const exRoot = document.getElementById("examples");
+        const btnMore = document.getElementById("load-more");
 
         if (location.protocol === "file:") {
           fileHint.classList.add("show");
@@ -326,38 +460,85 @@
         dismissHint.addEventListener("click", function () {
           fileHint.classList.remove("show");
         });
+        dismissServerHint.addEventListener("click", function () {
+          serverHint.classList.remove("show");
+        });
 
-        /** @type {'auto' | 'ja' | 'en'} */
+        function showServerHint() {
+          serverHint.classList.add("show");
+        }
+
+        async function probeBackend() {
+          if (location.protocol !== "http:" && location.protocol !== "https:") return;
+          try {
+            const r = await fetch("/api/health", { cache: "no-store" });
+            if (!r.ok) throw new Error("bad status");
+            const j = await r.json();
+            if (!j || j.ok !== true) throw new Error("bad body");
+          } catch {
+            showServerHint();
+          }
+        }
+        probeBackend();
+
+        /** @type {'auto' | 'ja' | 'zh'} */
         let sourceMode = "auto";
+
+        /** @type {string} */
+        let lastExampleQuery = "";
+        /** @type {string} */
+        let lastTatoebaFrom = "jpn";
+        /** @type {string} */
+        let lastTatoebaTo = "cmn";
+        /** @type {number} */
+        let examplePageLoaded = 0;
+        /** @type {number} */
+        let examplePageCount = 0;
+        /** @type {Set<number>} */
+        const seenIds = new Set();
 
         function setSourceMode(mode) {
           sourceMode = mode;
           srcAuto.setAttribute("aria-pressed", mode === "auto" ? "true" : "false");
           srcJa.setAttribute("aria-pressed", mode === "ja" ? "true" : "false");
-          srcEn.setAttribute("aria-pressed", mode === "en" ? "true" : "false");
+          srcZh.setAttribute("aria-pressed", mode === "zh" ? "true" : "false");
         }
 
         srcAuto.addEventListener("click", () => setSourceMode("auto"));
         srcJa.addEventListener("click", () => setSourceMode("ja"));
-        srcEn.addEventListener("click", () => setSourceMode("en"));
+        srcZh.addEventListener("click", () => setSourceMode("zh"));
 
-        function detectLang(text) {
+        /**
+         * @param {string} text
+         * @returns {'ja' | 'zh' | null}
+         */
+        function detectJaZh(text) {
           const t = text.trim();
-          if (!t) return "en";
-          const jp =
-            /[\u3040-\u309F\u30A0-\u30FF\u3005-\u3007\u303B\u303C\u3299\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
-          return jp.test(t) ? "ja" : "en";
+          if (!t) return null;
+          if (/[\uAC00-\uD7AF]/.test(t)) return null;
+          if (/[\u3040-\u309F\u30A0-\u30FF]/.test(t)) return "ja";
+          if (/[\u3400-\u9FFF\uF900-\uFAFF]/.test(t)) return "zh";
+          return null;
         }
 
+        /**
+         * @param {string} text
+         * @returns {'ja' | 'zh' | null}
+         */
         function resolveSource(text) {
-          if (sourceMode === "ja" || sourceMode === "en") return sourceMode;
-          return detectLang(text);
+          if (sourceMode === "ja") return "ja";
+          if (sourceMode === "zh") return "zh";
+          return detectJaZh(text);
         }
 
+        /**
+         * @param {string} text
+         * @param {'ja' | 'zh'} from
+         */
         async function translateMyMemory(text, from) {
           const q = encodeURIComponent(text.slice(0, 5000));
-          const pair = from === "ja" ? "ja|zh-CN" : "en|zh-CN";
-          const url = `https://api.mymemory.translated.net/get?q=${q}&langpair=${pair}`;
+          const pair = from === "ja" ? "ja|zh-CN" : "zh-CN|ja";
+          const url = "https://api.mymemory.translated.net/get?q=" + q + "&langpair=" + pair;
           const res = await fetch(url);
           if (!res.ok) throw new Error("网络错误 " + res.status);
           const data = await res.json();
@@ -371,7 +552,7 @@
 
         function setLoading(loading) {
           btnTranslate.disabled = loading;
-          btnTranslate.textContent = loading ? "翻译中…" : "翻译成中文";
+          btnTranslate.textContent = loading ? "处理中…" : "翻译并加载例句";
         }
 
         function setOutput(text, isPlaceholder) {
@@ -384,10 +565,256 @@
           status.className = "status" + (kind ? " " + kind : "");
         }
 
+        /**
+         * @param {'ja' | 'zh'} from
+         */
+        function updateOutputLabel(from) {
+          outputLabel.textContent = from === "ja" ? "简体中文（译文）" : "日语（译文）";
+        }
+
+        /**
+         * @param {'ja' | 'zh'} from
+         */
+        function updateExampleHeading(from) {
+          exHeading.textContent = from === "ja" ? "相关例句（日语 → 中文）" : "相关例句（中文 → 日语）";
+        }
+
+        function tatoebaQueryFromInput(text) {
+          const t = text.replace(/\s+/g, " ").trim();
+          if (!t) return "";
+          return t.length > 140 ? t.slice(0, 140) : t;
+        }
+
+        function jishoKeywordFromInput(text) {
+          const t = text.trim();
+          if (!t) return "";
+          const blocks = t.match(/[\u3040-\u309F\u30A0-\u30FF\u3400-\u9FFF\u3005-\u3007\uFF66-\uFF9F]+/g);
+          if (blocks && blocks[0] && blocks[0].length >= 1) {
+            const w = blocks[0];
+            return w.length > 32 ? w.slice(0, 32) : w;
+          }
+          return t.slice(0, 32);
+        }
+
+        /** @param {unknown} translations @param {string} lang */
+        function collectLangTexts(translations, lang) {
+          const out = [];
+          if (!Array.isArray(translations)) return out;
+          for (let i = 0; i < translations.length; i++) {
+            const group = translations[i];
+            if (!Array.isArray(group)) continue;
+            for (let j = 0; j < group.length; j++) {
+              const t = group[j];
+              if (t && t.lang === lang && t.text) out.push(String(t.text));
+            }
+          }
+          return out;
+        }
+
+        async function fetchLocalJson(path) {
+          let res;
+          try {
+            res = await fetch(path);
+          } catch {
+            throw new Error(
+              "无法连接本机页面服务（/api）。请在本项目目录运行 python3 server.py 或双击 start.command，用终端里显示的 http 地址打开；不要用 file://，也不要只用 python -m http.server。"
+            );
+          }
+          const ct = res.headers.get("content-type") || "";
+          if (!res.ok) {
+            throw new Error("本机服务返回 HTTP " + res.status + "。请确认是用本项目的 server.py 启动（含 /api 代理）。");
+          }
+          if (!ct.includes("application/json")) {
+            await res.text();
+            throw new Error(
+              "例句/词典代理未就绪（返回的不是 JSON）。请用 python3 server.py 启动本站，勿使用 python -m http.server。"
+            );
+          }
+          return res.json();
+        }
+
+        /**
+         * @param {string} query
+         * @param {number} page
+         * @param {string} from
+         * @param {string} to
+         */
+        async function fetchTatoebaPage(query, page, from, to) {
+          const enc = encodeURIComponent(query);
+          return fetchLocalJson(
+            "/api/tatoeba?query=" + enc + "&page=" + page + "&from=" + encodeURIComponent(from) + "&to=" + encodeURIComponent(to)
+          );
+        }
+
+        function renderDict(data) {
+          dictRoot.innerHTML = "";
+          const rows = data && data.data;
+          if (!Array.isArray(rows) || rows.length === 0) {
+            dictSection.hidden = true;
+            return;
+          }
+          dictSection.hidden = false;
+          const cap = Math.min(rows.length, 10);
+          for (let i = 0; i < cap; i++) {
+            const row = rows[i];
+            const jpArr = row.japanese || [];
+            const first = jpArr[0] || {};
+            const word = first.word || "";
+            const reading = first.reading || "";
+            const senses = row.senses || [];
+            const defs = [];
+            for (let s = 0; s < Math.min(senses.length, 3); s++) {
+              const d = senses[s].english_definitions;
+              if (Array.isArray(d) && d.length) defs.push(d.join("; "));
+            }
+            const el = document.createElement("div");
+            el.className = "dict-item";
+            const jp = document.createElement("div");
+            jp.className = "jp";
+            jp.textContent = word || reading || "（无表记）";
+            el.appendChild(jp);
+            if (word && reading && word !== reading) {
+              const rd = document.createElement("div");
+              rd.className = "read";
+              rd.textContent = reading;
+              el.appendChild(rd);
+            }
+            if (defs.length) {
+              const en = document.createElement("div");
+              en.className = "en";
+              en.textContent = defs.join(" · ");
+              el.appendChild(en);
+            }
+            dictRoot.appendChild(el);
+          }
+        }
+
+        /**
+         * @param {unknown} results
+         * @param {string} targetLang
+         */
+        function appendExamplesFromResults(results, targetLang) {
+          if (!Array.isArray(results)) return 0;
+          let added = 0;
+          const missingLabel = targetLang === "cmn" ? "暂无中文翻译链接" : "暂无日语翻译链接";
+          for (let i = 0; i < results.length; i++) {
+            const row = results[i];
+            const id = row && row.id;
+            if (typeof id === "number" && seenIds.has(id)) continue;
+            if (typeof id === "number") seenIds.add(id);
+            const primary = row && row.text ? String(row.text) : "";
+            const secList = collectLangTexts(row.translations, targetLang);
+            const secondary = secList.length ? secList.join(" / ") : "";
+
+            const wrap = document.createElement("div");
+            wrap.className = "ex";
+            const a = document.createElement("div");
+            a.className = "src-line";
+            a.textContent = primary || "（空）";
+            const b = document.createElement("div");
+            b.className = "tgt-line" + (secondary ? "" : " missing");
+            b.textContent = secondary || missingLabel;
+            const meta = document.createElement("div");
+            meta.className = "meta";
+            const lg = row.lang;
+            meta.textContent =
+              lg === "jpn" ? "日语" : lg === "cmn" ? "中文（普通话）" : String(lg || "");
+            wrap.appendChild(a);
+            wrap.appendChild(b);
+            wrap.appendChild(meta);
+            exRoot.appendChild(wrap);
+            added++;
+          }
+          return added;
+        }
+
+        function resetExamplesUi() {
+          exRoot.innerHTML = "";
+          seenIds.clear();
+          exSection.hidden = true;
+          btnMore.hidden = true;
+          examplePageLoaded = 0;
+          examplePageCount = 0;
+        }
+
+        /**
+         * @param {string} query
+         * @param {number} startPage
+         * @param {number} count
+         * @param {string} from
+         * @param {string} to
+         */
+        async function loadExamplePages(query, startPage, count, from, to) {
+          const pages = [];
+          for (let p = startPage; p < startPage + count; p++) pages.push(p);
+          const settled = await Promise.all(
+            pages.map(function (p) {
+              return fetchTatoebaPage(query, p, from, to).catch(function (err) {
+                return { __error: err && err.message ? err.message : String(err) };
+              });
+            })
+          );
+          let totalNew = 0;
+          let errMsg = "";
+          const targetLang = to;
+          for (let i = 0; i < settled.length; i++) {
+            const data = settled[i];
+            if (data && data.__error) {
+              errMsg = data.__error;
+              continue;
+            }
+            const results = data && data.results;
+            totalNew += appendExamplesFromResults(results, targetLang);
+            const pg = data && data.paging && data.paging.Sentences;
+            if (pg && typeof pg.pageCount === "number") {
+              examplePageCount = pg.pageCount;
+            }
+          }
+          examplePageLoaded = startPage + count - 1;
+          return { totalNew: totalNew, errMsg: errMsg };
+        }
+
+        async function runJisho(keyword) {
+          dictSection.hidden = true;
+          dictRoot.innerHTML = "";
+          if (!keyword) return;
+          try {
+            const data = await fetchLocalJson("/api/jisho?keyword=" + encodeURIComponent(keyword));
+            renderDict(data);
+          } catch {
+            dictSection.hidden = true;
+          }
+        }
+
+        btnMore.addEventListener("click", async function () {
+          if (!lastExampleQuery) return;
+          btnMore.disabled = true;
+          try {
+            const next = examplePageLoaded + 1;
+            const { totalNew, errMsg } = await loadExamplePages(
+              lastExampleQuery,
+              next,
+              3,
+              lastTatoebaFrom,
+              lastTatoebaTo
+            );
+            if (errMsg && totalNew === 0) setStatus((status.textContent || "") + " 例句加载受阻：" + errMsg, "warn");
+            if (examplePageLoaded >= examplePageCount || examplePageCount === 0) {
+              btnMore.hidden = true;
+            }
+          } finally {
+            btnMore.disabled = false;
+          }
+        });
+
         btnClear.addEventListener("click", () => {
           input.value = "";
           setOutput("翻译结果会显示在这里。", true);
           setStatus("");
+          dictSection.hidden = true;
+          dictRoot.innerHTML = "";
+          resetExamplesUi();
+          updateOutputLabel("ja");
           input.focus();
         });
 
@@ -397,28 +824,102 @@
             setStatus("请先输入要翻译的内容。", "error");
             return;
           }
+          const from = resolveSource(text);
+          if (from === null) {
+            setStatus("自动模式无法识别源语言。请改为「日语」或「中文」。", "error");
+            return;
+          }
           setStatus("");
+          resetExamplesUi();
+          updateOutputLabel(from);
           setLoading(true);
           try {
-            const from = resolveSource(text);
-            const zh = await translateMyMemory(text, from);
-            setOutput(zh, false);
-            setStatus("完成（" + (from === "ja" ? "日语" : "英语") + " → 简体中文）", "ok");
+            const translated = await translateMyMemory(text, from);
+            setOutput(translated, false);
+            setStatus("完成（" + (from === "ja" ? "日语 → 简体中文" : "简体中文 → 日语") + "）", "ok");
+
+            const tq = tatoebaQueryFromInput(text);
+            lastExampleQuery = tq;
+            if (from === "ja") {
+              lastTatoebaFrom = "jpn";
+              lastTatoebaTo = "cmn";
+            } else {
+              lastTatoebaFrom = "cmn";
+              lastTatoebaTo = "jpn";
+            }
+
+            if (tq) {
+              exSection.hidden = false;
+              updateExampleHeading(from);
+              exRoot.innerHTML = "";
+              const hint = document.createElement("div");
+              hint.className = "empty-inline";
+              hint.textContent = "正在加载例句…";
+              exRoot.appendChild(hint);
+
+              if (from === "ja") {
+                const jkw = jishoKeywordFromInput(text);
+                await runJisho(jkw);
+              } else {
+                dictSection.hidden = true;
+                dictRoot.innerHTML = "";
+              }
+
+              const { totalNew, errMsg } = await loadExamplePages(tq, 1, 4, lastTatoebaFrom, lastTatoebaTo);
+              const firstHint = exRoot.querySelector(".empty-inline");
+              if (firstHint) firstHint.remove();
+
+              if (totalNew === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-inline";
+                const localFail =
+                  errMsg &&
+                  /本机|server\.py|例句\/词典|\/api|http\.server|不是 JSON|HTTP \d+/i.test(errMsg);
+                if (localFail) {
+                  empty.textContent =
+                    "例句未加载：未连上本项目的本地代理（server.py）。上方翻译若已成功，可忽略本节；需要例句时请关闭当前页，在项目目录运行 python3 server.py 或双击 start.command，用终端提示的地址重新打开。";
+                  showServerHint();
+                  setStatus(
+                    (status.textContent || "") + " 例句/词典需本机 server.py；翻译结果已保留。",
+                    "warn"
+                  );
+                } else {
+                  empty.textContent = errMsg
+                    ? "未取到例句：" + errMsg
+                    : "未找到匹配例句，可缩短或更换关键词后再试。";
+                }
+                exRoot.appendChild(empty);
+              }
+              if (examplePageCount > examplePageLoaded) {
+                btnMore.hidden = false;
+              } else {
+                btnMore.hidden = true;
+              }
+              if (errMsg && totalNew > 0) {
+                setStatus(status.textContent + " 部分例句页加载失败：" + errMsg, "warn");
+              }
+            }
           } catch (e) {
             setOutput("翻译结果会显示在这里。", true);
-            var msg = e && e.message ? e.message : "翻译失败，请稍后重试。";
-            if (/Failed to fetch|NetworkError|Load failed|fetch/i.test(msg) && location.protocol === "file:") {
-              msg +=
-                " 本地 file 页面常被浏览器拦截联网；请双击本目录下的 start.command，用 http 方式打开。";
+            var raw = e && e.message ? e.message : "翻译失败，请稍后重试。";
+            var msg = raw;
+            if (/Failed to fetch|NetworkError|Load failed/i.test(raw)) {
+              if (location.protocol === "file:") {
+                msg =
+                  "无法联网：当前是 file:// 打开方式，多数浏览器会拦截翻译请求。请双击运行 start.command（或 python3 server.py），用 http://127.0.0.1:端口/ 访问。";
+                fileHint.classList.add("show");
+              } else {
+                msg =
+                  "无法连接翻译服务（MyMemory）。请检查本机网络、代理、防火墙或公司网络策略；也可稍后再试。";
+              }
             }
             setStatus(msg, "error");
-            if (/Failed to fetch|NetworkError|Load failed/i.test(e && e.message ? e.message : "")) {
-              fileHint.classList.add("show");
-            }
           } finally {
             setLoading(false);
           }
         });
+
+        updateOutputLabel("ja");
 
         input.addEventListener("keydown", (ev) => {
           if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
