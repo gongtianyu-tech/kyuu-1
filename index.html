@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>日英 → 中文翻译</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f1219;
+        --surface: #171b26;
+        --border: #2a3142;
+        --text: #e8ecf4;
+        --muted: #8b95a8;
+        --accent: #5b8cff;
+        --accent-dim: #3d5fa8;
+        --success: #3ecf8e;
+        --error: #ff6b6b;
+        --radius: 14px;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
+        background: radial-gradient(1200px 800px at 10% -10%, #1a2340 0%, transparent 55%),
+          radial-gradient(900px 600px at 100% 0%, #1f2a38 0%, transparent 50%), var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+      }
+
+      header {
+        margin-bottom: 1.75rem;
+      }
+
+      h1 {
+        font-size: clamp(1.45rem, 4vw, 1.85rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.35rem;
+      }
+
+      .sub {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .card {
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), transparent 40%), var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.35rem 1.35rem 1.15rem;
+        box-shadow: var(--shadow);
+      }
+
+      label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 0.45rem;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .seg {
+        display: inline-flex;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.25);
+      }
+
+      .seg button {
+        font: inherit;
+        font-size: 0.85rem;
+        padding: 0.45rem 0.95rem;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        transition: color 0.15s, background 0.15s;
+      }
+
+      .seg button[aria-pressed="true"] {
+        background: rgba(91, 140, 255, 0.22);
+        color: var(--text);
+      }
+
+      .seg button:hover {
+        color: var(--text);
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 140px;
+        resize: vertical;
+        padding: 0.85rem 1rem;
+        border-radius: calc(var(--radius) - 4px);
+        border: 1px solid var(--border);
+        background: rgba(0, 0, 0, 0.35);
+        color: var(--text);
+        font-family: "Noto Sans JP", "Noto Sans SC", "DM Sans", sans-serif;
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      textarea:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+
+      textarea::placeholder {
+        color: #5c6578;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-top: 0.85rem;
+        align-items: center;
+      }
+
+      button.primary {
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 0.6rem 1.35rem;
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(91, 140, 255, 0.35);
+      }
+
+      button.primary:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      button.ghost {
+        font: inherit;
+        font-size: 0.9rem;
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+      }
+
+      button.ghost:hover {
+        color: var(--text);
+        border-color: #3d4658;
+      }
+
+      .out-wrap {
+        margin-top: 1.35rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .out {
+        min-height: 5.5rem;
+        padding: 0.85rem 1rem;
+        border-radius: calc(var(--radius) - 4px);
+        border: 1px dashed var(--border);
+        background: rgba(0, 0, 0, 0.2);
+        font-family: "Noto Sans SC", "DM Sans", sans-serif;
+        font-size: 1.05rem;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .out.placeholder {
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .status {
+        font-size: 0.85rem;
+        margin-top: 0.55rem;
+        min-height: 1.25rem;
+      }
+
+      .status.error {
+        color: var(--error);
+      }
+
+      .status.ok {
+        color: var(--success);
+      }
+
+      footer {
+        margin-top: 2rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      footer a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>日英 → 中文</h1>
+        <p class="sub">输入日语或英语，一键翻译成简体中文（可选手动指定源语言）。</p>
+      </header>
+
+      <main class="card">
+        <div class="row">
+          <label for="source" style="width: 100%; margin-bottom: 0">源语言</label>
+          <div class="seg" role="group" aria-label="源语言">
+            <button type="button" id="src-auto" aria-pressed="true">自动</button>
+            <button type="button" id="src-ja">日语</button>
+            <button type="button" id="src-en">英语</button>
+          </div>
+        </div>
+
+        <label for="input">原文</label>
+        <textarea
+          id="input"
+          placeholder="在此粘贴或输入日文、英文……&#10;例：こんにちは / Hello, how are you?"
+          spellcheck="false"
+        ></textarea>
+
+        <div class="actions">
+          <button type="button" class="primary" id="translate">翻译成中文</button>
+          <button type="button" class="ghost" id="clear">清空</button>
+        </div>
+
+        <div class="out-wrap">
+          <label for="output">简体中文</label>
+          <div id="output" class="out placeholder" aria-live="polite">翻译结果会显示在这里。</div>
+          <div class="status" id="status" role="status"></div>
+        </div>
+      </main>
+
+      <footer>
+        使用 MyMemory 免费接口；大量请求可能被限流。本地可用
+        <code>python3 -m http.server 5173</code> 后访问
+        <a href="http://localhost:5173">localhost:5173</a> 以避免部分浏览器的本地文件限制。
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const input = document.getElementById("input");
+        const output = document.getElementById("output");
+        const status = document.getElementById("status");
+        const btnTranslate = document.getElementById("translate");
+        const btnClear = document.getElementById("clear");
+        const srcAuto = document.getElementById("src-auto");
+        const srcJa = document.getElementById("src-ja");
+        const srcEn = document.getElementById("src-en");
+
+        /** @type {'auto' | 'ja' | 'en'} */
+        let sourceMode = "auto";
+
+        function setSourceMode(mode) {
+          sourceMode = mode;
+          srcAuto.setAttribute("aria-pressed", mode === "auto" ? "true" : "false");
+          srcJa.setAttribute("aria-pressed", mode === "ja" ? "true" : "false");
+          srcEn.setAttribute("aria-pressed", mode === "en" ? "true" : "false");
+        }
+
+        srcAuto.addEventListener("click", () => setSourceMode("auto"));
+        srcJa.addEventListener("click", () => setSourceMode("ja"));
+        srcEn.addEventListener("click", () => setSourceMode("en"));
+
+        function detectLang(text) {
+          const t = text.trim();
+          if (!t) return "en";
+          const jp =
+            /[\u3040-\u309F\u30A0-\u30FF\u3005-\u3007\u303B\u303C\u3299\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/;
+          return jp.test(t) ? "ja" : "en";
+        }
+
+        function resolveSource(text) {
+          if (sourceMode === "ja" || sourceMode === "en") return sourceMode;
+          return detectLang(text);
+        }
+
+        async function translateMyMemory(text, from) {
+          const q = encodeURIComponent(text.slice(0, 5000));
+          const pair = from === "ja" ? "ja|zh-CN" : "en|zh-CN";
+          const url = `https://api.mymemory.translated.net/get?q=${q}&langpair=${pair}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("网络错误 " + res.status);
+          const data = await res.json();
+          if (data.responseStatus && data.responseStatus !== 200) {
+            throw new Error(data.responseDetails || "翻译服务返回错误");
+          }
+          const out = data.responseData && data.responseData.translatedText;
+          if (!out) throw new Error("未收到翻译结果");
+          return String(out);
+        }
+
+        function setLoading(loading) {
+          btnTranslate.disabled = loading;
+          btnTranslate.textContent = loading ? "翻译中…" : "翻译成中文";
+        }
+
+        function setOutput(text, isPlaceholder) {
+          output.textContent = text;
+          output.classList.toggle("placeholder", !!isPlaceholder);
+        }
+
+        function setStatus(msg, kind) {
+          status.textContent = msg || "";
+          status.className = "status" + (kind ? " " + kind : "");
+        }
+
+        btnClear.addEventListener("click", () => {
+          input.value = "";
+          setOutput("翻译结果会显示在这里。", true);
+          setStatus("");
+          input.focus();
+        });
+
+        btnTranslate.addEventListener("click", async () => {
+          const text = input.value.trim();
+          if (!text) {
+            setStatus("请先输入要翻译的内容。", "error");
+            return;
+          }
+          setStatus("");
+          setLoading(true);
+          try {
+            const from = resolveSource(text);
+            const zh = await translateMyMemory(text, from);
+            setOutput(zh, false);
+            setStatus("完成（" + (from === "ja" ? "日语" : "英语") + " → 简体中文）", "ok");
+          } catch (e) {
+            setOutput("翻译结果会显示在这里。", true);
+            setStatus(e.message || "翻译失败，请稍后重试。", "error");
+          } finally {
+            setLoading(false);
+          }
+        });
+
+        input.addEventListener("keydown", (ev) => {
+          if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+            ev.preventDefault();
+            btnTranslate.click();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
