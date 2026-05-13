@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/tatoeba.js": { "maxDuration": 10 },
+    "api/jisho.js": { "maxDuration": 10 }
+  }
+}

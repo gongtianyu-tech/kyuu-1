@@ -1,0 +1,7 @@
+{
+  "name": "ja-en-zh-translator",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
